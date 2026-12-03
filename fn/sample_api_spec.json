@@ -1,0 +1,17 @@
+{
+  "_comment": "SIMULATED sample spec, hand-written to demo the validator. Not an exported OCI object.",
+  "rate_limit": {"requests_per_second": 100, "rate_key": "CLIENT_IP"},
+  "routes": [
+    {
+      "path": "/hello",
+      "methods": ["GET"],
+      "backend_url": "https://functions.example.com/hello"
+    },
+    {
+      "path": "/items/{id}",
+      "methods": ["GET", "POST"],
+      "backend_url": "https://functions.example.com/items",
+      "cors": {"allowed_origins": ["https://app.example.com"], "allow_credentials": true}
+    }
+  ]
+}
